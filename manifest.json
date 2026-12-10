@@ -1,0 +1,26 @@
+{
+  "name": "LPU Boys Mess Menu",
+  "short_name": "LPU Mess",
+  "description": "Daily Boys Hostel Mess Menu engineered by Mayank Jindal (Reg. No. 12614166). Real-time meal timings, seasonal dishes & UMS special services.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#f97316",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

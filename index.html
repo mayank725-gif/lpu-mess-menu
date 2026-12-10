@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>LPU Boys Hostel Mess Menu | Week 01</title>
+  <meta name="description" content="Official LPU Boys Hostel Mess Menu. Today's breakfast, lunch, snacks and dinner timings, live menu updates, and special food requests. Made by Mayank Jindal (Reg. No. 12614166).">
+  <meta name="author" content="Mayank Jindal (Reg. No. 12614166)">
+  <meta name="creator" content="Mayank Jindal (12614166)">
+  
+  <!-- PWA & Mobile Engine -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#09090b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="LPU Mess">
+  
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+
+  <!-- Typefaces: Outfit + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=16">
+  <script>
+    window.lpuDining = window.lpuDining || {};
+    window.lpuDining.openRemindersModal = function(e) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      var m = document.getElementById('remindersModal');
+      if (m) m.style.display = 'flex';
+    };
+    window.lpuDining.closeRemindersModal = function(e) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      var m = document.getElementById('remindersModal');
+      if (m) m.style.display = 'none';
+    };
+    window.lpuDining.previewSound = function() {
+      if (window.lpuDining.playLoudMessNotificationSound) {
+        window.lpuDining.playLoudMessNotificationSound();
+      }
+    };
+  </script>
+</head>
+<body class="theme-light">
+
+  <!-- Ambient Subtlety: Engineering Dot Matrix Pattern -->
+  <div class="dot-matrix-overlay" aria-hidden="true"></div>
+
+  <!-- Telemetry Bar: Status & Logistics -->
+  <aside class="telemetry-bar">
+    <div class="telemetry-inner">
+      <div class="telemetry-item">
+        <span class="telemetry-pulse"></span>
+        <span class="telemetry-mono" id="telemetryCycle">MENU: WEEK 1 OF 2</span>
+      </div>
+      <div class="telemetry-divider">/</div>
+      <div class="telemetry-item">
+        <span class="telemetry-label">SEASON:</span>
+        <span class="telemetry-mono" id="telemetrySeason">WINTER (NOV-FEB)</span>
+      </div>
+      <div class="telemetry-divider hide-mobile">/</div>
+      <div class="telemetry-item hide-mobile">
+        <span class="telemetry-label">WATER:</span>
+        <span class="telemetry-mono">WARM DRINKING WATER ACTIVE</span>
+      </div>
+      <div class="telemetry-divider">/</div>
+      <div class="telemetry-item">
+        <button class="telemetry-cadence-pill" id="telemetryCadenceBtn" title="Toggle Timetable Mode (Auto / Force Holiday / Force Regular)">
+          <span class="telemetry-cadence-dot" id="cadenceDot"></span>
+          <span class="telemetry-label">TIMINGS:</span>
+          <span class="telemetry-mono" id="telemetryCadence">AUTO</span>
+        </button>
+      </div>
+      <div class="telemetry-divider hide-mobile">/</div>
+      <div class="telemetry-item hide-mobile">
+        <span class="telemetry-label">MADE BY:</span>
+        <span class="telemetry-mono text-brand">MAYANK JINDAL</span>
+      </div>
+      <div class="telemetry-right">
+        <span class="telemetry-mono" id="telemetryClock">00:00:00 IST</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Editorial Top Command Bar -->
+  <header class="app-masthead">
+    <div class="masthead-inner">
+      <div class="masthead-brand">
+        <div class="brand-crest">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+            <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+            <line x1="6" y1="1" x2="6" y2="4"></line>
+            <line x1="10" y1="1" x2="10" y2="4"></line>
+            <line x1="14" y1="1" x2="14" y2="4"></line>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <div class="brand-meta">LOVELY PROFESSIONAL UNIVERSITY</div>
+          <h1 class="brand-heading">Boys Hostel Mess Menu</h1>
+          <div class="brand-subtext">Made by <strong>Mayank Jindal</strong> <span class="reg-pill">12614166</span></div>
+        </div>
+      </div>
+
+      <div class="masthead-controls">
+        <!-- PWA Install Trigger -->
+        <button class="control-btn control-btn-primary" id="installAppBtn" title="Install Mess Menu App">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span class="control-btn-text">Install App</span>
+        </button>
+
+        <!-- Starred Manifest -->
+        <button class="control-btn control-btn-secondary" id="favoritesBtn" aria-label="Bookmarked Dishes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          <span class="badge-dot" id="favCount">0</span>
+        </button>
+
+        <!-- Meal Reminders Trigger -->
+        <button class="control-btn control-btn-secondary" id="remindersBtn" onclick="window.lpuDining.openRemindersModal(event)" aria-label="Meal Reminders" title="Set Meal Reminders">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="badge-dot reminder-active-dot" id="reminderActiveDot" style="display:none;"></span>
+        </button>
+
+        <!-- Theme Inversion Toggle -->
+        <button class="control-btn control-btn-secondary" id="themeToggleBtn" aria-label="Toggle Theme Contrast">
+          <svg id="themeIconSun" class="theme-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PWA Ambient Install Strip -->
+  <aside class="pwa-install-strip" id="installBanner" style="display: none;">
+    <div class="strip-container">
+      <div class="strip-label-group">
+        <span class="badge-monogram">APP</span>
+        <div class="strip-text">
+          <div class="strip-heading">Install Mess Menu App</div>
+          <p class="strip-desc">Works offline anytime on your phone without internet connection.</p>
+        </div>
+      </div>
+      <div class="strip-actions">
+        <button class="btn btn-ghost btn-sm" id="dismissBannerBtn">Dismiss</button>
+        <button class="btn btn-primary btn-sm" id="bannerInstallBtn">Install on Phone</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Viewport Engine -->
+  <main class="editorial-shell">
+    
+    <!-- Week Rotation Toggle Bar -->
+    <section class="rotation-bar">
+      <div class="rotation-toggle-wrapper">
+        <button class="rotation-tab active" data-week="1" id="week1Btn">
+          <span class="tab-indicator"></span>
+          <span class="tab-text" id="week1Text">WEEK 1 MENU (CURRENT)</span>
+        </button>
+        <button class="rotation-tab" data-week="2" id="week2Btn">
+          <span class="tab-indicator"></span>
+          <span class="tab-text" id="week2Text">WEEK 2 MENU (NEXT WEEK)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Live Meal Status Card -->
+    <section class="command-deck" id="liveHeroCard">
+      <div class="deck-grid">
+        <div class="deck-primary">
+          <div class="deck-status-pill">
+            <span class="status-emitter"></span>
+            <span class="status-heading" id="liveStatusText">Checking Today's Timings...</span>
+          </div>
+          <h2 class="deck-service-title" id="liveMealTitle">Loading Today's Menu...</h2>
+          <div class="deck-telemetry-meta">
+            <span class="mono-meta" id="liveMealHours">--:-- — --:--</span>
+            <span class="mono-meta-divider">|</span>
+            <button class="cadence-meta-badge" id="cadenceToggleBtn" title="Click to switch between Regular and Sunday/Holiday mess timings">
+              <span class="cadence-indicator-dot" id="deckCadenceDot"></span>
+              <span id="scheduleTypeBadge">Regular Days</span>
+              <span class="cadence-hint-pill">SWITCH</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="deck-secondary">
+          <div class="timer-unit">
+            <span class="timer-sub" id="countdownCaption">CLOSES IN</span>
+            <div class="timer-digits" id="countdownTimer">--:--:--</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Linear Micro-Progress Metric -->
+      <div class="deck-gauge">
+        <div class="gauge-fill" id="mealProgressFill" style="width: 0%;"></div>
+      </div>
+
+      <div class="deck-actions-strip">
+        <div class="deck-note" id="liveHighlightDesc">
+          Official daily mess menu for all LPU Boys Hostels.
+        </div>
+        <div class="deck-buttons">
+          <button class="btn btn-secondary btn-sm" id="recessNavBtn" style="display: none;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <span id="recessNavText">See Tomorrow's Menu</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" id="deckReminderBtn" onclick="window.lpuDining.openRemindersModal(event)" title="Set Reminders for Today's Meals">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span>Reminders</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" id="shareMenuQuickBtn" title="Copy Menu to Share on WhatsApp">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            <span>Share Menu</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calendar Rotation Strip (7-Day Monospace Rail) -->
+    <nav class="calendar-rail-wrapper" aria-label="Select day">
+      <div class="calendar-rail" id="mobileDayStrip">
+        <!-- Rendered by JS -->
+      </div>
+    </nav>
+
+    <!-- TAB 1: DAILY MENU (ACTIVE DEFAULT VIEW) -->
+    <section class="editorial-pane active" id="tab-today">
+      
+      <!-- Section Masthead with Context Filter -->
+      <div class="pane-masthead">
+        <div class="masthead-copy">
+          <div class="pane-tagline-strip">
+            <span class="day-cadence-chip" id="selectedDayCadenceChip">REGULAR TIMINGS</span>
+            <span class="today-marker-chip" id="selectedDayIsTodayChip" style="display: none;">TODAY</span>
+          </div>
+          <h2 class="pane-heading" id="selectedDayTitle">Today's Menu</h2>
+          <p class="pane-caption" id="selectedDaySubtitle">Week 1 • Breakfast, Lunch, Snacks & Dinner</p>
+        </div>
+        <div class="cuisine-filter-dock" id="quickCuisineChips">
+          <button class="filter-tab active" data-filter="all">ALL ITEMS</button>
+          <button class="filter-tab" data-filter="north">NORTH INDIAN</button>
+          <button class="filter-tab" data-filter="south">SOUTH INDIAN</button>
+        </div>
+      </div>
+
+      <!-- Today's Star Dishes Bento Highlights Strip -->
+      <section class="bento-highlights-strip" id="dailyHighlightsStrip" aria-label="Today's Star Dishes">
+        <div class="bento-strip-header">
+          <div class="bento-title-group">
+            <span class="bento-sparkle-dot"></span>
+            <h3 class="bento-section-title">TODAY'S STAR DISHES</h3>
+          </div>
+          <span class="bento-guide-text">Quick Glance • Tap to Jump</span>
+        </div>
+        <div class="bento-card-grid" id="dailyHighlightsBento">
+          <!-- Injected dynamically by JS -->
+        </div>
+      </section>
+
+      <!-- Meal Quick Jump Shortcut Strip -->
+      <nav class="meal-jump-strip" aria-label="Quick jump to meal">
+        <span class="jump-lead-tag">JUMP TO:</span>
+        <div class="jump-pills-row">
+          <button class="jump-pill" data-jump="card-breakfast" title="Jump to Breakfast">
+            <svg class="jump-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v4"></path>
+              <path d="M4.93 4.93l2.83 2.83"></path>
+              <path d="M2 12h4"></path>
+              <path d="M16.24 7.76l2.83-2.83"></path>
+              <circle cx="12" cy="14" r="6"></circle>
+            </svg>
+            <span class="jump-text">Breakfast</span>
+          </button>
+          <button class="jump-pill" data-jump="card-lunch" title="Jump to Lunch">
+            <svg class="jump-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 3v18"></path>
+              <path d="M12 8a4 4 0 0 1 4 4v7"></path>
+            </svg>
+            <span class="jump-text">Lunch</span>
+          </button>
+          <button class="jump-pill" data-jump="card-tea" title="Jump to Snacks">
+            <svg class="jump-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+              <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+              <line x1="6" y1="1" x2="6" y2="4"></line>
+              <line x1="10" y1="1" x2="10" y2="4"></line>
+              <line x1="14" y1="1" x2="14" y2="4"></line>
+            </svg>
+            <span class="jump-text">Snacks</span>
+          </button>
+          <button class="jump-pill" data-jump="card-dinner" title="Jump to Dinner">
+            <svg class="jump-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <span class="jump-text">Dinner</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Quad-Service Card Stack -->
+      <div class="service-cadence-stack">
+        
+        <!-- Service 01: Breakfast -->
+        <article class="service-card" id="card-breakfast" data-meal="breakfast">
+          <header class="service-card-header">
+            <div class="header-identity">
+              <div class="service-glyph-box">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v4"></path>
+                  <path d="M12 18v4"></path>
+                  <path d="M4.93 4.93l2.83 2.83"></path>
+                  <path d="M16.24 16.24l2.83 2.83"></path>
+                  <path d="M2 12h4"></path>
+                  <path d="M18 12h4"></path>
+                  <path d="M4.93 19.07l2.83-2.83"></path>
+                  <path d="M16.24 7.76l2.83-2.83"></path>
+                </svg>
+              </div>
+              <div class="identity-text">
+                <span class="service-index">MEAL 1 OF 4</span>
+                <h3 class="service-name">Breakfast</h3>
+              </div>
+            </div>
+            <div class="header-telemetry">
+              <span class="service-hours-tag" id="hours-breakfast">07:30 — 09:30</span>
+              <span class="status-marker" id="status-breakfast">UPCOMING</span>
+            </div>
+          </header>
+          <div class="service-card-body" id="content-breakfast">
+            <!-- Injected by app.js -->
+          </div>
+        </article>
+
+        <!-- Service 02: Lunch -->
+        <article class="service-card" id="card-lunch" data-meal="lunch">
+          <header class="service-card-header">
+            <div class="header-identity">
+              <div class="service-glyph-box">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path d="M12 2v2"></path>
+                  <path d="M12 20v2"></path>
+                  <path d="M4.93 4.93l1.41 1.41"></path>
+                  <path d="M17.66 17.66l1.41 1.41"></path>
+                  <path d="M2 12h2"></path>
+                  <path d="M20 12h2"></path>
+                  <path d="M6.34 17.66l-1.41 1.41"></path>
+                  <path d="M19.07 4.93l-1.41 1.41"></path>
+                </svg>
+              </div>
+              <div class="identity-text">
+                <span class="service-index">MEAL 2 OF 4</span>
+                <h3 class="service-name">Lunch</h3>
+              </div>
+            </div>
+            <div class="header-telemetry">
+              <span class="service-hours-tag" id="hours-lunch">11:30 — 15:00</span>
+              <span class="status-marker" id="status-lunch">UPCOMING</span>
+            </div>
+          </header>
+          <div class="service-card-body" id="content-lunch">
+            <!-- Injected by app.js -->
+          </div>
+        </article>
+
+        <!-- Service 03: Evening Snacks & Beverage -->
+        <article class="service-card" id="card-tea" data-meal="tea">
+          <header class="service-card-header">
+            <div class="header-identity">
+              <div class="service-glyph-box">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                  <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                  <line x1="6" y1="1" x2="6" y2="4"></line>
+                  <line x1="10" y1="1" x2="10" y2="4"></line>
+                  <line x1="14" y1="1" x2="14" y2="4"></line>
+                </svg>
+              </div>
+              <div class="identity-text">
+                <span class="service-index">MEAL 3 OF 4</span>
+                <h3 class="service-name">Evening Snacks & Tea</h3>
+              </div>
+            </div>
+            <div class="header-telemetry">
+              <span class="service-hours-tag" id="hours-tea">17:00 — 18:30</span>
+              <span class="status-marker" id="status-tea">UPCOMING</span>
+            </div>
+          </header>
+          <div class="service-card-body" id="content-tea">
+            <!-- Injected by app.js -->
+          </div>
+        </article>
+
+        <!-- Service 04: Dinner & Confection -->
+        <article class="service-card" id="card-dinner" data-meal="dinner">
+          <header class="service-card-header">
+            <div class="header-identity">
+              <div class="service-glyph-box">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                </svg>
+              </div>
+              <div class="identity-text">
+                <span class="service-index">MEAL 4 OF 4</span>
+                <h3 class="service-name">Dinner</h3>
+              </div>
+            </div>
+            <div class="header-telemetry">
+              <span class="service-hours-tag" id="hours-dinner">19:30 — 21:30</span>
+              <span class="status-marker" id="status-dinner">UPCOMING</span>
+            </div>
+          </header>
+          <div class="service-card-body" id="content-dinner">
+            <!-- Injected by app.js -->
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Export Action Container -->
+      <div class="manifest-export-dock">
+        <button class="btn btn-primary btn-block" id="shareMenuBottomBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+          </svg>
+          <span>Share Today's Menu on WhatsApp</span>
+        </button>
+      </div>
+
+      <!-- Student Vibe Check Sentiment Capsule -->
+      <section class="vibe-check-capsule" id="vibeCheckSection">
+        <div class="vibe-header">
+          <div class="vibe-title-group">
+            <span class="vibe-badge-dot"></span>
+            <span class="vibe-title">How's Today's Menu Looking?</span>
+          </div>
+          <span class="vibe-sub">Student food vibe for today</span>
+        </div>
+        <div class="vibe-buttons">
+          <button class="vibe-btn" data-vibe="fire" title="Awesome menu today">
+            <span class="vibe-emoji">🔥</span>
+            <span class="vibe-label">Banger</span>
+            <span class="vibe-count" id="vibeCount-fire">124</span>
+          </button>
+          <button class="vibe-btn" data-vibe="yum" title="Good food today">
+            <span class="vibe-emoji">😋</span>
+            <span class="vibe-label">Tasty</span>
+            <span class="vibe-count" id="vibeCount-yum">86</span>
+          </button>
+          <button class="vibe-btn" data-vibe="mid" title="Average food">
+            <span class="vibe-emoji">😐</span>
+            <span class="vibe-label">Average</span>
+            <span class="vibe-count" id="vibeCount-mid">19</span>
+          </button>
+        </div>
+        <div class="vibe-feedback" id="vibeFeedback">
+          <span>🍽️ Tap to share how today's food looks!</span>
+        </div>
+      </section>
+    </section>
+
+    <!-- TAB 2: ROTATION 01 COMPLETE TIMETABLE -->
+    <section class="editorial-pane" id="tab-weekplan">
+      <div class="pane-masthead">
+        <div class="masthead-copy">
+          <h2 class="pane-heading">Full 7-Day Weekly Menu</h2>
+          <p class="pane-caption" id="weekPlanCaption">Complete 7-day breakfast, lunch, snacks & dinner menu for Week 1</p>
+        </div>
+      </div>
+      <div class="rotation-matrix-stack" id="simpleWeekList">
+        <!-- Injected by app.js -->
+      </div>
+    </section>
+
+    <!-- TAB 3: DISH QUERY & TELEMETRY SEARCH -->
+    <section class="editorial-pane" id="tab-search">
+      <div class="query-engine-card">
+        <div class="query-input-shell">
+          <svg class="query-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="mobileSearchInput" class="query-field" placeholder="Search any dish (e.g. Paneer, Hakka Noodles, Poori, Chhole, Halwa)..." autocomplete="off" spellcheck="false">
+          <button class="query-clear-btn" id="mobileClearSearch" style="display:none;" aria-label="Clear query">&times;</button>
+        </div>
+
+        <div class="query-presets">
+          <span class="preset-caption">POPULAR SEARCHES:</span>
+          <button class="preset-pill" data-q="Paneer">Paneer</button>
+          <button class="preset-pill" data-q="Hakka Noodles">Hakka Noodles</button>
+          <button class="preset-pill" data-q="Poori">Poori</button>
+          <button class="preset-pill" data-q="Bhatura">Bhatura</button>
+          <button class="preset-pill" data-q="Pav Bhaji">Pav Bhaji</button>
+          <button class="preset-pill" data-q="Gulab Jamun">Gulab Jamun</button>
+          <button class="preset-pill" data-q="Samosa">Samosa</button>
+          <button class="preset-pill" data-q="Biryani">Biryani</button>
+        </div>
+      </div>
+
+      <div class="query-results-stream" id="mobileSearchResults">
+        <div class="telemetry-empty-box">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <p>Search any dish name to see which day and meal it is served.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: RESIDENTIAL SPECIAL SERVICES (PAGE 2) -->
+    <section class="editorial-pane" id="tab-services">
+      <div class="pane-masthead">
+        <div class="masthead-copy">
+          <h2 class="pane-heading">Special Food & Sick Diet</h2>
+          <p class="pane-caption">How to request Sick Diet (Khichdi/Dalia), Packed Breakfast & Lunch Boxes</p>
+        </div>
+      </div>
+
+      <!-- Services Grid -->
+      <div class="services-telemetry-grid" id="mobileServicesStack">
+        <!-- Injected by app.js -->
+      </div>
+
+      <!-- Step-by-Step UMS Flow Architecture -->
+      <div class="ums-architecture-card">
+        <div class="arch-meta">HOW TO APPLY ON UMS</div>
+        <h3 class="arch-heading">Request Sick Diet or Packed Food</h3>
+        <p class="arch-desc">Follow these simple steps on UMS to request <strong>Sick Diet (Dalia / Khichdi)</strong>, <strong>Packed Breakfast</strong>, or <strong>Packed Lunch</strong>:</p>
+        
+        <div class="arch-pipeline">
+          <div class="pipeline-node">
+            <span class="node-index">01</span>
+            <div class="node-meta">
+              <strong>UMS Gateway</strong>
+              <span>Open ums.lpu.in and log in</span>
+            </div>
+          </div>
+          <div class="pipeline-connector"></div>
+
+          <div class="pipeline-node">
+            <span class="node-index">02</span>
+            <div class="node-meta">
+              <strong>Services Menu</strong>
+              <span>Click on Services in menu</span>
+            </div>
+          </div>
+          <div class="pipeline-connector"></div>
+
+          <div class="pipeline-node">
+            <span class="node-index">03</span>
+            <div class="node-meta">
+              <strong>Hostel Services</strong>
+              <span>Click on Hostel Service</span>
+            </div>
+          </div>
+          <div class="pipeline-connector"></div>
+
+          <div class="pipeline-node">
+            <span class="node-index">04</span>
+            <div class="node-meta">
+              <strong>Special Food</strong>
+              <span>Select Special Food Services</span>
+            </div>
+          </div>
+          <div class="pipeline-connector"></div>
+
+          <div class="pipeline-node active">
+            <span class="node-index">05</span>
+            <div class="node-meta">
+              <strong>Select & Submit</strong>
+              <span>Choose Sick Diet or Packed Meal, pick date and submit</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-secondary btn-block mt-2" id="viewPosterBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span>View Official Mess Circular Poster</span>
+        </button>
+      </div>
+
+      <!-- Provenance & Author Architecture Block -->
+      <div class="telemetry-card mt-2 author-provenance-card">
+        <div class="provenance-top">
+          <div class="provenance-monogram">MJ</div>
+          <div class="provenance-titles">
+            <span class="protocol-badge sweet">LPU STUDENT PROJECT</span>
+            <h3 class="card-section-title" style="margin-top: 0.3rem; margin-bottom: 0;">Made by Mayank Jindal (12614166)</h3>
+          </div>
+        </div>
+        <p class="protocol-body mt-1">
+          Created by <strong>Mayank Jindal (Registration No. 12614166)</strong> for all LPU hostel students and mess staff. This app shows today's breakfast, lunch, evening snacks, and dinner in simple words, with live opening and closing times, Sunday & holiday timings, and works 100% offline.
+        </p>
+        <div class="provenance-specs mt-1">
+          <div class="spec-cell">
+            <span class="spec-label">CREATED BY</span>
+            <strong class="spec-val">Mayank Jindal</strong>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-label">REGISTRATION NO.</span>
+            <strong class="spec-val text-brand font-mono">12614166</strong>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-label">HOSTELS</span>
+            <strong class="spec-val">LPU Boys Hostels</strong>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-label">SCHEDULE</span>
+            <strong class="spec-val text-emerald">Verified Menu</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: OPERATIONAL TIMINGS & PROTOCOLS -->
+    <section class="editorial-pane" id="tab-timings">
+      <div class="pane-masthead">
+        <div class="masthead-copy">
+          <h2 class="pane-heading">Official Mess Timings & Rules</h2>
+          <p class="pane-caption">Daily mess meal timings for regular days and Sundays / holidays</p>
+        </div>
+      </div>
+
+      <div class="telemetry-card">
+        <h3 class="card-section-title">Daily Mess Timings</h3>
+        <div class="timings-telemetry-table">
+          <div class="timing-row">
+            <div class="timing-col-meal">
+              <strong>Breakfast</strong>
+            </div>
+            <div class="timing-col-hours">
+              <span class="mono-time">07:30 — 09:30</span>
+              <span class="sub-schedule">Sunday: 08:00 — 10:00</span>
+            </div>
+          </div>
+
+          <div class="timing-row">
+            <div class="timing-col-meal">
+              <strong>Lunch</strong>
+            </div>
+            <div class="timing-col-hours">
+              <span class="mono-time">11:30 — 15:00</span>
+              <span class="sub-schedule">Sunday: 12:30 — 15:00</span>
+            </div>
+          </div>
+
+          <div class="timing-row">
+            <div class="timing-col-meal">
+              <strong>Evening Snacks & Tea</strong>
+            </div>
+            <div class="timing-col-hours">
+              <span class="mono-time">17:00 — 18:30</span>
+              <span class="sub-schedule">All Days</span>
+            </div>
+          </div>
+
+          <div class="timing-row">
+            <div class="timing-col-meal">
+              <strong>Dinner</strong>
+            </div>
+            <div class="timing-col-hours">
+              <span class="mono-time">19:30 — 21:30</span>
+              <span class="sub-schedule">All Days</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="telemetry-card mt-2">
+        <h3 class="card-section-title">Summer & Winter Drinks Schedule</h3>
+        <div class="protocol-entry">
+          <span class="protocol-badge summer">SUMMER (APRIL — SEPTEMBER)</span>
+          <p class="protocol-body">Cold refreshing drinks: <strong>Tang, Rooh Afza, Lemon Water (Nimbu Pani), and Aam Panna</strong> served during evening snacks along with hot tea.</p>
+        </div>
+        <div class="protocol-entry mt-1">
+          <span class="protocol-badge winter">WINTER (OCTOBER — MARCH)</span>
+          <p class="protocol-body">Hot drinks: <strong>Hot Coffee</strong> is served in place of cold drinks during evening snacks to keep warm in winter.</p>
+        </div>
+        <div class="protocol-entry mt-1">
+          <span class="protocol-badge water">WARM DRINKING WATER</span>
+          <p class="protocol-body">Warm drinking water geysers and dispensers are active 24/7 in all hostel mess halls continuously through winter.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Master Editorial Signature Footer -->
+    <footer class="app-architect-footer">
+      <div class="architect-card">
+        <div class="architect-header">
+          <div class="architect-avatar-ring">
+            <span class="architect-initials">MJ</span>
+          </div>
+          <div class="architect-info">
+            <div class="architect-kicker-row">
+              <span class="architect-kicker">APPLICATION CREATOR & DEVELOPER</span>
+              <span class="reg-badge"><span class="reg-dot"></span>REG. NO: 12614166</span>
+            </div>
+            <h3 class="architect-title">Made with ❤️ by <span class="architect-name">Mayank Jindal</span></h3>
+            <p class="architect-bio">
+              A student project by <strong>Mayank Jindal (Reg. No. 12614166)</strong> for Lovely Professional University hostellers and mess staff. Created to replace confusing circular PDFs with an easy-to-use menu app featuring live meal timers, Sunday & holiday timings, quick search, and 100% offline access.
+            </p>
+          </div>
+        </div>
+        <div class="architect-chips">
+          <span class="architect-chip highlight-chip">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+            </svg>
+            LPU Reg: 12614166
+          </span>
+          <span class="architect-chip">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            Student Initiative
+          </span>
+          <span class="architect-chip">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            Verified Menu
+          </span>
+          <span class="architect-chip">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            Official Mess Schedule
+          </span>
+        </div>
+        <div class="architect-footer-meta">
+          <span>© Mayank Jindal (12614166) • Lovely Professional University Mess Schedule</span>
+          <span class="meta-dot">•</span>
+          <span>Offline PWA v10</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating Quick-Action Jump Button -->
+    <button class="floating-quick-btn" id="floatingQuickBtn" aria-label="Jump to Current Meal or Top">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+      </svg>
+      <span id="floatingBtnText">Live Meal</span>
+    </button>
+
+  </main>
+
+  <!-- Editorial Bottom Dock (Fixed Precision Navigation) -->
+  <nav class="editorial-dock" aria-label="Main Navigation">
+    <div class="dock-inner">
+      <button class="dock-tab active" data-tab="tab-today">
+        <svg class="dock-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span class="dock-tag">Today</span>
+      </button>
+
+      <button class="dock-tab" data-tab="tab-weekplan">
+        <svg class="dock-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span class="dock-tag">Week Menu</span>
+      </button>
+
+      <button class="dock-tab" data-tab="tab-search">
+        <svg class="dock-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span class="dock-tag">Search</span>
+      </button>
+
+      <button class="dock-tab" data-tab="tab-services">
+        <svg class="dock-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <span class="dock-tag">Special Food</span>
+      </button>
+
+      <button class="dock-tab" data-tab="tab-timings">
+        <svg class="dock-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span class="dock-tag">Timings</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Device Installation Sheet Modal -->
+  <div class="sheet-scrim" id="installGuideModal" style="display:none;" aria-hidden="true">
+    <div class="sheet-dialog" role="dialog" aria-labelledby="installSheetTitle">
+      <div class="sheet-grabber"></div>
+      <header class="sheet-header">
+        <h3 id="installSheetTitle">Install Mess Menu App</h3>
+        <button class="sheet-dismiss-btn" id="closeInstallGuideBtn" aria-label="Close dialog">&times;</button>
+      </header>
+      <div class="sheet-content">
+        <div class="install-guide-block">
+          <div class="os-header">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a10 10 0 0 1 10 10c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2z"></path>
+            </svg>
+            <span>iPhone / iPad (Safari)</span>
+          </div>
+          <ol class="numbered-protocol">
+            <li>Tap the <strong>Share</strong> button at the bottom of Safari.</li>
+            <li>Scroll down and tap <strong>"Add to Home Screen"</strong>.</li>
+            <li>Tap <strong>"Add"</strong> on top right to install.</li>
+          </ol>
+        </div>
+
+        <div class="install-guide-block mt-2">
+          <div class="os-header">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+            <span>Android Phones (Chrome)</span>
+          </div>
+          <ol class="numbered-protocol">
+            <li>Tap the three dots (<strong>⋮</strong>) in Chrome on top right.</li>
+            <li>Tap <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.</li>
+            <li>Now open it anytime like a normal app, even without internet!</li>
+          </ol>
+        </div>
+      </div>
+      <footer class="sheet-footer">
+        <button class="btn btn-primary btn-block" id="gotItInstallBtn">Got It</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Bookmarks Modal -->
+  <div class="sheet-scrim" id="favoritesModal" style="display:none;" aria-hidden="true">
+    <div class="sheet-dialog" role="dialog" aria-labelledby="favSheetTitle">
+      <div class="sheet-grabber"></div>
+      <header class="sheet-header">
+        <h3 id="favSheetTitle">Your Saved Favorite Dishes</h3>
+        <button class="sheet-dismiss-btn" id="closeFavModalBtn" aria-label="Close dialog">&times;</button>
+      </header>
+      <div class="sheet-content" id="favModalList">
+        <!-- Rendered by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Official Circular Inspect Sheet -->
+  <div class="sheet-scrim" id="posterModal" style="display:none;" aria-hidden="true">
+    <div class="sheet-dialog poster-dialog" role="dialog" aria-labelledby="posterSheetTitle">
+      <div class="sheet-grabber"></div>
+      <header class="sheet-header">
+        <h3 id="posterSheetTitle">Official Mess Circular Poster</h3>
+        <button class="sheet-dismiss-btn" id="closePosterBtn" aria-label="Close dialog">&times;</button>
+      </header>
+      <div class="sheet-content text-center">
+        <img src="mess-services-poster.jpg" alt="Official Circular Notice" class="circular-media" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+  <!-- Meal Reminders Bottom Sheet Modal -->
+  <div class="sheet-scrim" id="remindersModal" style="display:none;" aria-hidden="true">
+    <div class="sheet-dialog" role="dialog" aria-labelledby="reminderSheetTitle">
+      <div class="sheet-grabber"></div>
+      <header class="sheet-header">
+        <div class="sheet-header-title">
+          <div class="sheet-icon-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 id="reminderSheetTitle">Meal Reminders</h3>
+            <p class="sheet-subtitle">Get notified before mess meal timings</p>
+          </div>
+        </div>
+        <button class="sheet-dismiss-btn" id="closeReminderModalBtn" onclick="window.lpuDining.closeRemindersModal(event)" aria-label="Close dialog">&times;</button>
+      </header>
+      <div class="sheet-content reminder-sheet-body">
+        
+        <!-- Permission Banner -->
+        <div class="reminder-perm-card" id="reminderPermCard">
+          <div class="perm-card-icon" id="permCardIcon">🔔</div>
+          <div class="perm-card-info">
+            <div class="perm-card-title" id="permCardTitle">Phone Notifications</div>
+            <div class="perm-card-desc" id="permCardDesc">Enable device notifications to receive alerts before meals start.</div>
+          </div>
+          <button class="btn btn-primary btn-sm" id="enableNotificationsBtn">Enable</button>
+        </div>
+
+        <!-- Meal Toggles List -->
+        <div class="reminder-toggles-card">
+          <div class="reminder-group-title">SELECT MEALS TO REMIND</div>
+
+          <label class="reminder-toggle-row">
+            <div class="toggle-row-left">
+              <span class="toggle-icon">🍳</span>
+              <div>
+                <strong class="toggle-title">Breakfast</strong>
+                <span class="toggle-time">07:30 AM (08:00 AM Sun)</span>
+              </div>
+            </div>
+            <input type="checkbox" id="remindBreakfast" class="switch-input" checked>
+            <span class="switch-slider"></span>
+          </label>
+
+          <label class="reminder-toggle-row">
+            <div class="toggle-row-left">
+              <span class="toggle-icon">🍛</span>
+              <div>
+                <strong class="toggle-title">Lunch</strong>
+                <span class="toggle-time">11:30 AM (12:30 PM Sun)</span>
+              </div>
+            </div>
+            <input type="checkbox" id="remindLunch" class="switch-input" checked>
+            <span class="switch-slider"></span>
+          </label>
+
+          <label class="reminder-toggle-row">
+            <div class="toggle-row-left">
+              <span class="toggle-icon">☕</span>
+              <div>
+                <strong class="toggle-title">Evening Snacks & Chai</strong>
+                <span class="toggle-time">04:30 PM — 06:00 PM</span>
+              </div>
+            </div>
+            <input type="checkbox" id="remindTea" class="switch-input" checked>
+            <span class="switch-slider"></span>
+          </label>
+
+          <label class="reminder-toggle-row">
+            <div class="toggle-row-left">
+              <span class="toggle-icon">🍲</span>
+              <div>
+                <strong class="toggle-title">Dinner & Sweet Dish</strong>
+                <span class="toggle-time">07:30 PM — 09:30 PM</span>
+              </div>
+            </div>
+            <input type="checkbox" id="remindDinner" class="switch-input" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <!-- Lead Time Setting -->
+        <div class="reminder-lead-card">
+          <div class="reminder-group-title">WHEN TO ALERT</div>
+          <div class="lead-time-options" id="leadTimeOptions">
+            <button class="lead-opt active" data-mins="15">15 mins before</button>
+            <button class="lead-opt" data-mins="30">30 mins before</button>
+            <button class="lead-opt" data-mins="0">When meal opens</button>
+          </div>
+        </div>
+
+        <!-- Alert Sound Setting -->
+        <div class="reminder-lead-card">
+          <div class="reminder-group-title">ALERT SOUND & CHIME</div>
+          <div class="sound-control-row">
+            <div class="sound-info">
+              <span class="sound-icon">🔊</span>
+              <div>
+                <strong class="toggle-title">Loud Dining Chime</strong>
+                <span class="toggle-time">High-volume harmonic bell & vibration</span>
+              </div>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="previewSoundBtn" onclick="window.lpuDining.previewSound()" type="button" title="Test loud sound volume">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+              <span>Play Loud Sound</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="reminder-actions-stack">
+          <button class="btn btn-secondary btn-block" id="testNotificationBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span>Send Test Notification Now</span>
+          </button>
+
+          <button class="btn btn-ghost btn-block" id="calendarExportBtn" title="Add recurring alarms directly to phone calendar">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span>Add Alarms to Phone Calendar (.ics)</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Micro-Toast Telemetry Hub -->
+  <div class="toast-hub" id="toastWrapper" aria-live="polite"></div>
+
+  <script src="data.js?v=16"></script>
+  <script src="app.js?v=16"></script>
+</body>
+</html>
