@@ -1,5 +1,5 @@
 // LPU Mess App - Resilient Offline Service Worker
-const CACHE_NAME = 'lpu-mess-v26';
+const CACHE_NAME = 'lpu-mess-v27';
 
 const ASSETS_TO_CACHE = [
   '/',
@@ -12,6 +12,7 @@ const ASSETS_TO_CACHE = [
   '/icon-192.png',
   '/icon-512.png',
   '/favicon.png',
+  '/og-cover.png',
   '/mess-services-poster.jpg'
 ];
 
