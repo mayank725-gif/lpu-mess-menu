@@ -212,17 +212,26 @@
       });
     }
 
+    const triggerPwaInstall = () => {
+      if (state.deferredInstallPrompt) {
+        state.deferredInstallPrompt.prompt();
+        state.deferredInstallPrompt.userChoice.then((choiceResult) => {
+          if (choiceResult?.outcome === 'accepted') {
+            showToast('Mess App added to your device!');
+          }
+          state.deferredInstallPrompt = null;
+          if (installBanner) installBanner.style.display = 'none';
+        });
+        return 'prompted';
+      }
+      if (installGuideModal) installGuideModal.style.display = 'flex';
+      return 'guide';
+    };
+    window.lpuDining.triggerPwaInstall = triggerPwaInstall;
+    window.lpuDining.hasNativeInstallPrompt = () => Boolean(state.deferredInstallPrompt);
+
     if (installAppBtn) {
-      installAppBtn.addEventListener('click', () => {
-        if (state.deferredInstallPrompt) {
-          state.deferredInstallPrompt.prompt();
-          state.deferredInstallPrompt.userChoice.then(() => {
-            state.deferredInstallPrompt = null;
-          });
-        } else {
-          if (installGuideModal) installGuideModal.style.display = 'flex';
-        }
-      });
+      installAppBtn.addEventListener('click', triggerPwaInstall);
     }
 
     if (closeInstallGuideBtn) {

@@ -1,5 +1,5 @@
 // LPU Mess App - Resilient Offline Service Worker
-const CACHE_NAME = 'lpu-mess-v16';
+const CACHE_NAME = 'lpu-mess-v26';
 
 const ASSETS_TO_CACHE = [
   '/',
@@ -7,6 +7,7 @@ const ASSETS_TO_CACHE = [
   '/style.css',
   '/app.js',
   '/data.js',
+  '/mess-tracker.js',
   '/manifest.json',
   '/icon-192.png',
   '/icon-512.png',
@@ -50,6 +51,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
 
   // 1. Navigation requests (Opening the app, clicking links, loading HTML)
   const isNav = event.request.mode === 'navigate' ||
@@ -59,34 +61,39 @@ self.addEventListener('fetch', (event) => {
 
   if (isNav) {
     event.respondWith(
-      fetch(event.request, { redirect: 'follow' })
-        .then((networkResponse) => {
-          if (networkResponse && networkResponse.ok) {
-            const clone = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(event.request, clone.clone());
-              cache.put('/', clone.clone());
-              cache.put('/index.html', clone);
-            });
-          }
-          return networkResponse;
-        })
-        .catch(async () => {
-          // Offline / Network Failure Fallback: Match any HTML cached
-          const cached = await caches.match(event.request)
-            || await caches.match('/')
-            || await caches.match('/index.html');
-          
-          if (cached) {
-            return cached;
-          }
+      (async () => {
+        const cache = await caches.open(CACHE_NAME);
+        const cached =
+          (await cache.match(event.request)) ||
+          (await cache.match('/')) ||
+          (await cache.match('/index.html'));
 
-          // Fallback response - NEVER return undefined (which causes ERR_FAILED)
-          return new Response(
-            '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>LPU Mess - Offline</title><style>body{font-family:sans-serif;background:#0b0f19;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center;padding:1rem;}h1{color:#f97316;margin-bottom:0.5rem;}p{color:#94a3b8;}button{background:#f97316;color:#fff;border:none;padding:0.75rem 1.5rem;border-radius:8px;font-weight:700;margin-top:1rem;cursor:pointer;}</style></head><body><div><h1>LPU Mess App</h1><p>You appear to be offline or reconnecting.</p><button onclick="window.location.reload()">Retry Connection</button></div></body></html>',
-            { headers: { 'Content-Type': 'text/html; charset=utf-8' }, status: 200 }
-          );
-        })
+        const netPromise = fetch(event.request, { redirect: 'follow' })
+          .then((networkResponse) => {
+            if (networkResponse && networkResponse.ok) {
+              cache.put(event.request, networkResponse.clone());
+              cache.put('/', networkResponse.clone());
+              cache.put('/index.html', networkResponse.clone());
+            }
+            return networkResponse;
+          })
+          .catch(() => null);
+
+        if (cached) {
+          // Race network against 1.2s timeout so slow Wi-Fi never blocks initial load
+          const timeoutPromise = new Promise((resolve) => setTimeout(() => resolve(cached), 1200));
+          const winner = await Promise.race([netPromise, timeoutPromise]);
+          return winner || cached;
+        }
+
+        const netRes = await netPromise;
+        if (netRes) return netRes;
+
+        return new Response(
+          '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>LPU Mess - Offline</title><style>body{font-family:sans-serif;background:#0b0f19;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center;padding:1rem;}h1{color:#f97316;margin-bottom:0.5rem;}p{color:#94a3b8;}button{background:#f97316;color:#fff;border:none;padding:0.75rem 1.5rem;border-radius:8px;font-weight:700;margin-top:1rem;cursor:pointer;}</style></head><body><div><h1>LPU Mess App</h1><p>You appear to be offline or reconnecting.</p><button onclick="window.location.reload()">Retry Connection</button></div></body></html>',
+          { headers: { 'Content-Type': 'text/html; charset=utf-8' }, status: 200 }
+        );
+      })()
     );
     return;
   }

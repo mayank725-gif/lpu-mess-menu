@@ -22,7 +22,8 @@
   <!-- Typefaces: Outfit + Plus Jakarta Sans + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="style.css?v=16">
   <script>
     window.lpuDining = window.lpuDining || {};
@@ -1049,6 +1050,8 @@
   <div class="toast-hub" id="toastWrapper" aria-live="polite"></div>
 
   <script src="data.js?v=16"></script>
-  <script src="app.js?v=16"></script>
+  <script src="app.js?v=25"></script>
+  <script type="module" src="mess-tracker.js?v=25"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
